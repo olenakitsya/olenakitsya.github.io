@@ -40,12 +40,12 @@ $('form').addEventListener('submit',async e=>{
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Відгук із сайту Олена киця',message:$('msg').value})});
     const d=await r.json();
-    if(!r.ok||String(d.success)!=='true') throw 0;
+    if(!r.ok||String(d.success)!=='true') throw new Error(r.status+' '+(d.message||(d.body&&d.body.message)||''));
     $('form').hidden=$('cat').hidden=true;
     document.querySelector('body>p').hidden=true;
     $('thanks').hidden=false;
     scrollTo(0,0);
-  }catch(_){ $('err').hidden=false; $('send').disabled=false; }
+  }catch(x){ $('err').textContent='Не вдалося надіслати 🥺 (v3: '+x.message+')'; $('err').hidden=false; $('send').disabled=false; }
 });
 </script>
 <script>
